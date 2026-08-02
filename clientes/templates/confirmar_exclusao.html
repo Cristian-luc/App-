@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir Cliente | CL Assistência</title>
+
+    <style>
+
+        :root{
+            --preto:#111111;
+            --preto2:#1c1c1c;
+            --branco:#ffffff;
+            --fundo:#f4f5f7;
+            --cinza:#6b7280;
+            --borda:#e5e7eb;
+            --vermelho:#dc2626;
+            --vermelho-hover:#b91c1c;
+            --cinza-botao:#e5e7eb;
+            --sombra:0 10px 30px rgba(0,0,0,.08);
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:var(--fundo);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            padding:20px;
+        }
+
+        .card{
+            width:100%;
+            max-width:520px;
+            background:white;
+            border-radius:18px;
+            overflow:hidden;
+            box-shadow:var(--sombra);
+            border:1px solid var(--borda);
+        }
+
+        .topo{
+            background:linear-gradient(135deg,var(--preto),var(--preto2));
+            color:white;
+            text-align:center;
+            padding:35px 25px;
+        }
+
+        .icone{
+            font-size:55px;
+            margin-bottom:15px;
+        }
+
+        .topo h1{
+            font-size:28px;
+        }
+
+        .conteudo{
+            padding:35px;
+            text-align:center;
+        }
+
+        .conteudo p{
+            color:var(--cinza);
+            font-size:16px;
+            line-height:1.7;
+        }
+
+        strong{
+            color:var(--preto);
+        }
+
+        .botoes{
+            margin-top:35px;
+            display:flex;
+            justify-content:center;
+            gap:15px;
+        }
+
+        .btn{
+            text-decoration:none;
+            border:none;
+            cursor:pointer;
+            padding:13px 22px;
+            border-radius:10px;
+            font-size:15px;
+            font-weight:bold;
+            transition:.2s;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .excluir{
+            background:var(--vermelho);
+            color:white;
+        }
+
+        .excluir:hover{
+            background:var(--vermelho-hover);
+        }
+
+        .cancelar{
+            background:var(--cinza-botao);
+            color:#333;
+        }
+
+        @media(max-width:600px){
+
+            .botoes{
+                flex-direction:column;
+            }
+
+            .btn{
+                width:100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="topo">
+
+        <div class="icone">
+            ⚠️
+        </div>
+
+        <h1>Excluir Cliente</h1>
+
+    </div>
+
+    <div class="conteudo">
+
+        <p>
+
+            Tem certeza que deseja excluir o cliente
+            <strong>{{ cliente.nome }}</strong>?
+
+            <br><br>
+
+            Esta ação não poderá ser desfeita.
+
+        </p>
+
+        <div class="botoes">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <button class="btn excluir" type="submit">
+                    🗑 Sim, excluir
+                </button>
+
+            </form>
+
+            <a class="btn cancelar"
+               href="{% url 'lista_clientes' %}">
+                ← Cancelar
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Cliente | CL Assistência</title>
+
+    <style>
+
+        :root{
+            --preto:#111111;
+            --preto-claro:#1c1c1c;
+            --dourado:#d4af37;
+            --dourado-claro:#f2d675;
+            --branco:#ffffff;
+            --cinza:#6b7280;
+            --fundo:#f4f5f7;
+            --borda:#e5e7eb;
+            --sombra:0 10px 30px rgba(0,0,0,.08);
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:var(--fundo);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            padding:30px;
+        }
+
+        .card{
+            width:100%;
+            max-width:700px;
+            background:white;
+            border-radius:18px;
+            border:1px solid var(--borda);
+            box-shadow:var(--sombra);
+            overflow:hidden;
+        }
+
+        .topo{
+            background:linear-gradient(135deg,var(--preto),var(--preto-claro));
+            color:white;
+            padding:30px;
+        }
+
+        .topo h1{
+            font-size:28px;
+            margin-bottom:8px;
+        }
+
+        .topo p{
+            color:#c7c7c7;
+        }
+
+        form{
+            padding:35px;
+        }
+
+        form p{
+            display:flex;
+            flex-direction:column;
+            margin-bottom:18px;
+        }
+
+        label{
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        input,
+        textarea,
+        select{
+            width:100%;
+            padding:12px;
+            border:1px solid var(--borda);
+            border-radius:10px;
+            outline:none;
+            transition:.2s;
+            font-size:15px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus{
+            border-color:var(--dourado);
+            box-shadow:0 0 0 3px rgba(212,175,55,.2);
+        }
+
+        .cliente{
+            background:#fff9e8;
+            border-left:4px solid var(--dourado);
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:25px;
+            color:#444;
+        }
+
+        .acoes{
+            display:flex;
+            gap:12px;
+            margin-top:30px;
+        }
+
+        .btn{
+            border:none;
+            cursor:pointer;
+            padding:13px 22px;
+            border-radius:10px;
+            font-weight:bold;
+            font-size:15px;
+            text-decoration:none;
+            transition:.2s;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .salvar{
+            background:linear-gradient(135deg,var(--dourado-claro),var(--dourado));
+            color:#111;
+        }
+
+        .cancelar{
+            background:#ececec;
+            color:#333;
+        }
+
+        @media(max-width:700px){
+
+            .acoes{
+                flex-direction:column;
+            }
+
+            .btn{
+                width:100%;
+                text-align:center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="topo">
+
+        <h1>✏️ Atualizar Cliente</h1>
+
+        <p>Edite as informações do cliente.</p>
+
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="cliente">
+            <strong>Cliente:</strong> {{ cliente.nome }}
+        </div>
+
+        {{ form.as_p }}
+
+        <div class="acoes">
+
+            <button class="btn salvar" type="submit">
+                💾 Salvar Alterações
+            </button>
+
+            <a class="btn cancelar"
+               href="{% url 'lista_clientes' %}">
+                ← Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

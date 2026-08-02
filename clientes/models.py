@@ -1,9 +1,9 @@
 from django.db import models
 
-class Clientes(models.Model):
-    nome=models.CharField(max_length=50)
-    telefone=models.IntegerField
-    endereço=models.CharField(max_length=100)
+
+class cliente(models.Model):
+    nome = models.CharField(max_length=100)
+    telefone = models.CharField(max_length=20)
 
     def __str__(self):
         return self.nome
@@ -22,6 +22,13 @@ class Defeito (models.Model):
 
     def __str__(self):
         return self.nome_defeito
+
+class Contato (models.Model):
+    nome_comercio=models.CharField (max_length=40)
+    telefone_comercio=models.IntegerField
+
+    def __str__(self):
+        return self.nome_comercio
 
 
 
