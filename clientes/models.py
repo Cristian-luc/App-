@@ -3,7 +3,9 @@ from django.db import models
 
 class cliente(models.Model):
     nome = models.CharField(max_length=100)
-    telefone = models.CharField(max_length=20)
+    telefone = models.CharField(
+    max_length=20
+)
 
     def __str__(self):
         return self.nome

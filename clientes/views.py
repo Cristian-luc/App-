@@ -10,7 +10,7 @@ def lista_clientes(request):
     clientes = cliente.objects.all()
 
     return render(request, "lista_clientes.html", {
-        "cliente": clientes
+        "clientes": clientes
     })
 
 
@@ -45,7 +45,7 @@ def atualizar_cliente(request, cliente_id):
 
     return render(request, "atualizar_cliente.html", {
         "form": form,
-        "cliente": clientes
+        "clientes": clientes
     })
 
 
@@ -58,5 +58,12 @@ def deletar_cliente(request, cliente_id):
         return redirect("lista_clientes")
 
     return render(request, "confirmar_exclusao.html", {
-        "cliente": clientes
+        "clientes": clientes
+    })
+
+def index(request):
+    total_clientes = cliente.objects.count()
+
+    return render(request, "index.html", {
+        "total_clientes": total_clientes,
     })
